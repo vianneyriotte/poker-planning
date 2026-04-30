@@ -7,6 +7,7 @@ export function createRoom(id: string): Room {
     id,
     participants: new Map(),
     revealed: false,
+    adsEnabled: false,
     createdAt: Date.now(),
   };
   rooms.set(id, room);
@@ -106,6 +107,13 @@ export function resetVotes(roomId: string): boolean {
   return true;
 }
 
+export function toggleAds(roomId: string): boolean {
+  const room = getRoom(roomId);
+  if (!room) return false;
+  room.adsEnabled = !room.adsEnabled;
+  return room.adsEnabled;
+}
+
 export function getParticipantName(roomId: string, socketId: string): string {
   const room = getRoom(roomId);
   return room?.participants.get(socketId)?.name ?? "Someone";
@@ -126,6 +134,7 @@ export function getRoomState(roomId: string): RoomState | null {
       ? Array.from(room.participants.values())
       : participants,
     revealed: room.revealed,
+    adsEnabled: room.adsEnabled,
   };
 }
 
@@ -150,6 +159,7 @@ export function getRoomStateForSocket(
     id: room.id,
     participants,
     revealed: room.revealed,
+    adsEnabled: room.adsEnabled,
   };
 }
 

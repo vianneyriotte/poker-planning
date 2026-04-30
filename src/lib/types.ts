@@ -27,6 +27,7 @@ export interface Room {
   id: string;
   participants: Map<string, Participant>;
   revealed: boolean;
+  adsEnabled: boolean;
   createdAt: number;
 }
 
@@ -34,6 +35,7 @@ export interface RoomState {
   id: string;
   participants: Participant[];
   revealed: boolean;
+  adsEnabled: boolean;
 }
 
 // Socket.io events
@@ -49,4 +51,5 @@ export interface ClientToServerEvents {
   "room:reveal": (roomId: string) => void;
   "room:hide": (roomId: string) => void;
   "room:reset": (roomId: string) => void;
+  "room:toggle-ads": (roomId: string) => void;
 }

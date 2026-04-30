@@ -85,11 +85,15 @@ export function useRoom(roomId: string) {
     getSocket().emit("room:reset", roomId);
   }, [roomId]);
 
+  const toggleAds = useCallback(() => {
+    getSocket().emit("room:toggle-ads", roomId);
+  }, [roomId]);
+
   const myId = getSocket().id;
   const me = state?.participants.find((p) => p.id === myId);
   const isAdmin = me?.isAdmin ?? false;
 
   const clearNotification = useCallback(() => setNotification(null), []);
 
-  return { state, connected, joined, join, vote, reveal, hide, reset, myId, me, isAdmin, notification, clearNotification };
+  return { state, connected, joined, join, vote, reveal, hide, reset, toggleAds, myId, me, isAdmin, notification, clearNotification };
 }

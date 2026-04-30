@@ -10,6 +10,7 @@ import {
   revealVotes,
   hideVotes,
   resetVotes,
+  toggleAds,
   getParticipantName,
   getRoomStateForSocket,
   trackSocket,
@@ -62,6 +63,13 @@ app.prepare().then(() => {
     socket.on("room:reset", (roomId) => {
       resetVotes(roomId);
       broadcastRoomState(roomId);
+    });
+
+    socket.on("room:toggle-ads", (roomId) => {
+      const name = getParticipantName(roomId, socket.id);
+      const enabled = toggleAds(roomId);
+      broadcastRoomState(roomId);
+      io.to(roomId).emit("room:notification", enabled ? `${name} enabled cat ads 🐱` : `${name} disabled cat ads`);
     });
 
     socket.on("disconnect", () => {
