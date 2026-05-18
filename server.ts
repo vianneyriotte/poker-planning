@@ -93,9 +93,8 @@ app.prepare().then(() => {
     }
   }
 
-  server.all("/{*path}", (req, res) => {
-    return handle(req, res);
-  });
+  server.all("/{*path}", (req, res) => handle(req, res));
+  server.all("/", (req, res) => handle(req, res));
 
   httpServer.listen(port, () => {
     console.log(`> Ready on http://localhost:${port}`);

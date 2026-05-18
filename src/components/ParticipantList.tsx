@@ -1,23 +1,12 @@
 "use client";
 
 import type { Participant, CardValue } from "@/lib/types";
+import { computeAverage } from "@/lib/voteStats";
 
 interface ParticipantListProps {
   participants: Participant[];
   revealed: boolean;
   myId: string | undefined;
-}
-
-function computeAverage(participants: Participant[]): string | null {
-  const numericVotes = participants
-    .map((p) => p.vote)
-    .filter((v): v is CardValue => v !== null && v !== "?" && v !== "\u2615")
-    .map(Number)
-    .filter((n) => !isNaN(n));
-
-  if (numericVotes.length === 0) return null;
-  const avg = numericVotes.reduce((a, b) => a + b, 0) / numericVotes.length;
-  return avg.toFixed(1).replace(/\.0$/, "");
 }
 
 export function ParticipantList({ participants, revealed, myId }: ParticipantListProps) {

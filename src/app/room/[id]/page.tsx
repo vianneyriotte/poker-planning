@@ -4,6 +4,7 @@ import { use } from "react";
 import { useRoom } from "@/hooks/useRoom";
 import { CardDeck } from "@/components/CardDeck";
 import { ParticipantList } from "@/components/ParticipantList";
+import { VoteHistogram } from "@/components/VoteHistogram";
 import { RoomControls } from "@/components/RoomControls";
 import { JoinDialog } from "@/components/JoinDialog";
 import { Snackbar } from "@/components/Snackbar";
@@ -82,6 +83,10 @@ export default function RoomPage({
                 onReset={reset}
                 roomId={roomId}
               />
+
+              {state.revealed && (
+                <VoteHistogram participants={state.participants} />
+              )}
 
               <ParticipantList
                 participants={state.participants}
